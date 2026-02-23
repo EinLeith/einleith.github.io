@@ -1,330 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <link rel="manifest" href="manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahlzeit</title>
+    <title>Excel Formatter | Professionelles Tool für Mantis</title>
+    <link rel="manifest" href="manifest">
+    <link rel="icon" type="image/x-icon" href="images/icons8-microsoft-excel-2019-16.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/x-icon" href="/images/icons8-microsoft-excel-2019-16.png">
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            let cookieCount = 0;
-            let highScore = localStorage.getItem("highScore") || 0;
-            const cookie = document.getElementById("cookie");
-            const cookieCounter = document.getElementById("cookie-count");
-            const highScoreCounter = document.getElementById("high-score");
-
-            highScoreCounter.textContent = highScore;
-
-            cookie.addEventListener("click", function () {
-                cookieCount++;
-                cookieCounter.textContent = cookieCount;
-                if (cookieCount > highScore) {
-                    highScore = cookieCount;
-                    highScoreCounter.textContent = highScore;
-                    localStorage.setItem("highScore", highScore);
-                }
-            });
-
-            const darkModeToggle = document.getElementById("dark-mode-toggle");
-            const body = document.body;
-            const currentTheme = localStorage.getItem("theme");
-
-            if (currentTheme) {
-                body.classList.add(currentTheme);
-            }
-
-            darkModeToggle.addEventListener("click", function () {
-                body.classList.toggle("dark-mode");
-                const theme = body.classList.contains("dark-mode") ? "dark-mode" : "light-mode";
-                localStorage.setItem("theme", theme);
-            });
-        });
-        let deferredPrompt;
-        const installBtn = document.createElement('button');
-        installBtn.textContent = 'App installieren';
-        installBtn.style.position = 'fixed';
-        installBtn.style.bottom = '10px';
-        installBtn.style.left = '10px';
-        installBtn.style.zIndex = '5000';
-        installBtn.style.display = 'none';
-        document.body.appendChild(installBtn);
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installBtn.style.display = 'block';
-        });
-
-        installBtn.addEventListener('click', () => {
-            installBtn.style.display = 'none';
-            deferredPrompt.prompt();
-        });
-    </script>
-
 </head>
-<button id="privacy-btn" class="btn custom-btn" style="position:fixed;bottom:10px;right:220px;z-index:2000;">
-    <i class="fas fa-shield-alt"></i> Datenschutz
-</button>
-
-<!-- Datenschutz-Popup -->
-<div id="privacy-popup" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:3000;justify-content:center;align-items:center;">
-    <div style="background:#fff;padding:28px 22px;border-radius:12px;max-width:400px;box-shadow:0 4px 16px rgba(0,0,0,0.25);text-align:left;position:relative;">
-        <button id="close-privacy" class="btn btn-sm btn-outline-secondary" style="position:absolute;top:10px;right:10px;">&times;</button>
-        <h3 style="margin-top:0;"><i class="fas fa-shield-alt"></i> Datenschutzhinweis</h3>
-        <p style="font-size:15px;">
-            Diese Website speichert keine personenbezogenen Daten. Für die Cookie-Highscore-Funktion wird ausschließlich der Highscore lokal im Browser gespeichert. Externe Ressourcen (z.B. Google Fonts, Bootstrap) können IP-Adressen an Dritte übertragen. Für volle DSGVO-Konformität sollten diese lokal eingebunden werden. Weitere Infos siehe Datenschutzerklärung.
-        </p>
-    </div>
-</div>
-<!-- Social Share Button -->
-<button id="share-btn" class="btn custom-btn" style="position:fixed;bottom:10px;right:400px;z-index:2000;">
-    <i class="fas fa-share-alt"></i> Teilen
-</button>
-
-<!-- Social Share Popup -->
-<div id="share-popup" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:3000;justify-content:center;align-items:center;">
-    <div style="background:#fff;padding:28px 22px;border-radius:12px;max-width:350px;box-shadow:0 4px 16px rgba(0,0,0,0.25);text-align:center;position:relative;">
-        <button id="close-share" class="btn btn-sm btn-outline-secondary" style="position:absolute;top:10px;right:10px;">&times;</button>
-        <h3 style="margin-top:0;"><i class="fas fa-share-alt"></i> Teilen</h3>
-        <div style="display:flex;justify-content:center;gap:24px;margin:20px 0;">
-            <a href="#" id="share-facebook" title="Auf Facebook teilen" style="font-size:2rem;color:#4267B2;"><i class="fab fa-facebook-square"></i></a>
-            <a href="#" id="share-twitter" title="Auf Twitter teilen" style="font-size:2rem;color:#1DA1F2;"><i class="fab fa-twitter-square"></i></a>
-            <a href="#" id="share-instagram" title="Auf Instagram teilen" style="font-size:2rem;color:#C13584;"><i class="fab fa-instagram-square"></i></a>
-        </div>
-        <p style="font-size:14px;">Teile diese Website auf Social Media!</p>
-    </div>
-</div>
-
-
-<!-- Impressum-Button -->
-<button id="about-btn" class="btn custom-btn" style="position:fixed;bottom:10px;right:525px;z-index:2000;">
-    <i class="fas fa-info-circle"></i> Impressum
-</button>
-
-<!-- Impressum-Popup -->
-<div id="about-popup" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:3000;justify-content:center;align-items:center;">
-    <div style="background:#fff;padding:28px 22px;border-radius:12px;max-width:400px;box-shadow:0 4px 16px rgba(0,0,0,0.25);text-align:left;position:relative;">
-        <button id="close-about" class="btn btn-sm btn-outline-secondary" style="position:absolute;top:10px;right:10px;">&times;</button>
-        <h3><i class="fas fa-info-circle"></i> Impressum & Über</h3>
-        <p><strong>Projekt:</strong> Excel Formatter für Mantis</p>
-        <p><strong>Autor:</strong> Leith Al-Shalbi</p>
-        <p><strong>Kontakt:</strong> <a href="mailto:leith.alshalbi@analytic-company.com?subject=Contact%20regarding%20the%20Website">Email</a></p>
-        <p>Quellcode: <a href="https://github.com/EinLeith/einleith.github.io/tree/main" target="_blank">GitHub</a></p>
-        <p style="font-size:13px;">Dieses Projekt ist Open Source und dient nur Demonstrationszwecken.</p>
-    </div>
-</div>
-
-<script>
-
-    // Impressum-Popup
-    document.getElementById('about-btn').onclick = function() {
-        document.getElementById('about-popup').style.display = 'flex';
-    };
-    document.getElementById('close-about').onclick = function() {
-        document.getElementById('about-popup').style.display = 'none';
-    };
-</script>
-
-<script>
-    // Popup öffnen/schließen
-    document.getElementById('share-btn').onclick = function() {
-        document.getElementById('share-popup').style.display = 'flex';
-    };
-    document.getElementById('close-share').onclick = function() {
-        document.getElementById('share-popup').style.display = 'none';
-    };
-
-    // Teilen-Links
-    const pageUrl = encodeURIComponent(window.location.href);
-    const pageTitle = encodeURIComponent(document.title);
-
-    document.getElementById('share-facebook').href =
-        `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
-    document.getElementById('share-twitter').href =
-        `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`;
-    document.getElementById('share-instagram').onclick = function(e) {
-        e.preventDefault();
-        alert('Direktes Teilen auf Instagram ist technisch nicht möglich. Bitte kopiere den Link und teile ihn manuell.');
-    };
-</script>
-<script>
-    document.getElementById('privacy-btn').onclick = function() {
-        document.getElementById('privacy-popup').style.display = 'flex';
-    };
-    document.getElementById('close-privacy').onclick = function() {
-        document.getElementById('privacy-popup').style.display = 'none';
-    };
-</script>
-
 <body>
-<div class="popup">Mahlzeit! ☕🍪</div>
-
-<div class="container main-container">
-    <h1><i class="fas fa-cookie-bite"></i>Excel Formatter</h1>
-    <p class="subtitle">Convert your Excel data for use in Mantis</p>
-
-    <div class="option">
-        <h2><i class="fas fa-file-upload"></i> Upload Excel File</h2>
-        <form id="upload-form">
-            <input type="file" id="xlsxFile" accept=".xlsx" class="form-control">
-            <button type="submit" class="btn custom-btn">Upload</button>
-        </form>
+<header class="site-header">
+    <div>
+        <p class="eyebrow">Produktivitäts-Tool</p>
+        <h1><i class="fas fa-table"></i> Excel Formatter</h1>
+        <p class="subtitle">Konvertiere Excel-Inhalte schnell in saubere Markdown-Tabellen für Mantis.</p>
     </div>
-
-    <div class="option">
-        <h2><i class="fas fa-paste"></i> Paste Data</h2>
-        <form id="paste-form">
-            <textarea id="excelData" placeholder="Paste your Excel data here" class="form-control"></textarea>
-            <button type="submit" class="btn custom-btn">Format Data</button>
-        </form>
+    <div class="header-actions">
+        <button id="translate-button" class="btn custom-btn">🇬🇧 English</button>
+        <button id="dark-mode-toggle" class="btn custom-btn secondary-btn"><i class="fas fa-moon"></i> Dark Mode</button>
     </div>
+</header>
 
-    <div id="formatted-text-container">
-        <h2><i class="fas fa-text-width"></i> Formatted Text</h2>
-        <pre id="formatted-text"></pre>
-        <button id="copy-button" class="btn custom-btn"><i class="fas fa-copy"></i> Copy Text</button>
+<main class="layout">
+    <aside class="info-panel">
+        <h2 class="translatable">So funktioniert es</h2>
+        <ol>
+            <li class="translatable">Excel-Datei hochladen oder Daten direkt einfügen.</li>
+            <li class="translatable">Automatisch als Markdown-Tabelle formatieren.</li>
+            <li class="translatable">Ergebnis kopieren und in Mantis einfügen.</li>
+        </ol>
+        <div class="cookie-clicker">
+            <h3>🍪 Cookie Clicker</h3>
+            <p class="small-text">Kurze Pause gefällig? Klick auf den Cookie.</p>
+            <button id="cookie" class="cookie-btn" aria-label="Cookie klicken">🍪</button>
+            <p>Cookies: <span id="cookie-count">0</span></p>
+            <p>High Score: <span id="high-score">0</span></p>
+        </div>
+    </aside>
 
+    <section class="tool-panel">
+        <div class="option">
+            <h2><i class="fas fa-file-upload"></i> Excel-Datei hochladen</h2>
+            <form id="upload-form">
+                <input type="file" id="xlsxFile" accept=".xlsx" class="form-control" required>
+                <button type="submit" class="btn custom-btn">Datei verarbeiten</button>
+            </form>
+        </div>
+
+        <div class="option">
+            <h2><i class="fas fa-paste"></i> Daten einfügen</h2>
+            <form id="paste-form">
+                <textarea id="excelData" rows="8" placeholder="Tabelleninhalt aus Excel hier einfügen" class="form-control"></textarea>
+                <button type="submit" class="btn custom-btn">Daten formatieren</button>
+            </form>
+        </div>
+
+        <div id="formatted-text-container" class="option">
+            <h2><i class="fas fa-align-left"></i> Formatiertes Ergebnis</h2>
+            <pre id="formatted-text"></pre>
+            <button id="copy-button" class="btn custom-btn"><i class="fas fa-copy"></i> Text kopieren</button>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a href="https://github.com/EinLeith/einleith.github.io/tree/main" target="_blank" rel="noopener" class="footer-link">
+        <i class="fab fa-github"></i> GitHub
+    </a>
+    <button id="about-btn" class="btn footer-btn"><i class="fas fa-info-circle"></i> Impressum</button>
+    <button id="privacy-btn" class="btn footer-btn"><i class="fas fa-shield-alt"></i> Datenschutz</button>
+    <button id="share-btn" class="btn footer-btn"><i class="fas fa-share-alt"></i> Teilen</button>
+</footer>
+
+<div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+    <div id="modal-content" class="modal-card">
+        <button id="close-modal" class="btn btn-sm btn-outline-secondary close-modal">&times;</button>
+        <h3 id="modal-title"></h3>
+        <div id="modal-body"></div>
     </div>
-
 </div>
-<div class="cookie-clicker" style="position: fixed; right: 10px; bottom: 50px; opacity: 0.8;">
-    <h2 style="font-size: 1.2rem;">🍪 Cookie Clicker</h2>
-    <p style="font-size: 0.9rem;">Click for cookies!</p>
-    <div class="cookie-container">
-        <span id="cookie" style="font-size: 50px; cursor: pointer;">🍪</span>
-    </div>
-    <p>Cookies: <span id="cookie-count">0</span></p>
-    <p>High Score: <span id="high-score">0</span></p>
-</div>
-
-<a href="https://github.com/EinLeith/einleith.github.io/tree/main" target="_blank" class="github-button">
-    <i class="fab fa-github"></i> View on GitHub
-</a>
-
-<button id="dark-mode-toggle" class="dark-mode-toggle">🌙 Dark Mode</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
 <script src="script.js"></script>
-<style>
-    body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .anleitung-container {
-        position: fixed;
-        left: 10px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 200px;
-        background: rgba(255, 255, 255, 0.9);
-        padding: 10px;
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        text-align: left;
-        font-size: 14px;
-        z-index: 1000;
-    }
-
-    .anleitung-step {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-    }
-
-    .icon {
-        font-size: 18px;
-    }
-
-    .main-container {
-        max-width: 800px;
-        width: 100%;
-        text-align: center;
-        position: relative;
-        z-index: 1;
-    }
-
-    .translate-button {
-        position: fixed;
-        bottom: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 10px 15px;
-        background: #007BFF;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 14px;
-        z-index: 1000;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-</style>
-
-<button class="translate-button" onclick="translatePage()">🇩🇪 Translate</button>
-
-
-<div class="anleitung-container">
-    <h3 class="translatable">📖 Anleitung</h3>
-    <div class="anleitung-step">
-        <span class="icon">📂</span>
-        <p class="translatable"><strong>1:</strong> Datei wählen oder per Drag & Drop hochladen.</p>
-    </div>
-    <div class="anleitung-step">
-        <span class="icon">⚙️</span>
-        <p class="translatable"><strong>2:</strong> Datei wird in Markdown-Tabellen umgewandelt.</p>
-    </div>
-    <div class="anleitung-step">
-        <span class="icon">🍪</span>
-        <p class="translatable"><strong>3:</strong> Klicke auf den Cookie, um Punkte zu sammeln!</p>
-    </div>
-    <div class="anleitung-step">
-        <span class="icon">🌙</span>
-        <p class="translatable"><strong>Tipp:</strong> Dark Mode für angenehmes Arbeiten.</p>
-    </div>
-</div>
-
-<div class="main-container">
-</div>
-
-<script>
-    let isTranslated = false;
-
-    function translatePage() {
-        const translations = {
-            "📖 Anleitung": "📖 Instructions",
-            "1: Datei wählen oder per Drag & Drop hochladen.": "1: Select a file or drag & drop it.",
-            "2: Datei wird in Markdown-Tabellen umgewandelt.": "2: The file is converted into Markdown tables.",
-            "3: Klicke auf den Cookie, um Punkte zu sammeln!": "3: Click on the cookie to earn points!",
-            "Tipp: Dark Mode für angenehmes Arbeiten.": "Tip: Use Dark Mode for a comfortable experience."
-        };
-
-        document.querySelectorAll(".translatable").forEach(el => {
-            el.textContent = isTranslated ? Object.keys(translations).find(key => translations[key] === el.textContent) || el.textContent : translations[el.textContent] || el.textContent;
-        });
-
-        isTranslated = !isTranslated;
-
-        const button = document.querySelector(".translate-button");
-        button.textContent = isTranslated ? "🇬🇧 Back to English" : "🇩🇪 Translate";
-    }
-</script>
-<script>
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js');
-    }
-</script>
 </body>
 </html>
-
